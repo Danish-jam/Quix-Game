@@ -1,0 +1,215 @@
+.quiz-container {
+  padding: 30px 25px;
+  max-width: 700px;
+  width: 100%;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.quiz-box {
+  background: #fff;
+  padding: 30px 25px;
+  border-radius: 5px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+  border: 1px solid gray;
+  max-width: 500px;
+  width: 100%;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.quiz-container img {
+  width: 130px;
+  margin-bottom: 5px;
+}
+
+.quiz-container h1 {
+  font-size: 26px;
+  margin-bottom: 25px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.question {
+  text-align: left;
+  margin-bottom: 18px;
+  font-weight: 500;
+  font-size: 18px;
+}
+
+.answers {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.answers button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+  padding: 12px 16px;
+  padding-left: 44px;
+  border: 1px solid #ddd;
+  background: #fff;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+.answers button i {
+  position: absolute;
+  left: 14px;
+  font-size: 18px;
+  color: #fff;
+}
+
+/* Text perfectly centered */
+.answers button span {
+  text-align: center;
+  width: 100%;
+}
+
+/* Hover effect */
+.answers button:hover {
+  background: #c9c9c9;
+}
+
+/* Default selected (before submit) */
+.answers button.option-btn.selected {
+  background-color: gray;
+  border-color: gray;
+  color: #fff;
+}
+
+/* CORRECT should override selected */
+.answers button.option-btn.correct-bg {
+  background-color: #28a745 !important;
+  border-color: #28a745 !important;
+  color: #fff;
+}
+.answers button.option-btn.correct-option {
+  background-color: #28a745 !important;
+  border-color: #28a745 !important;
+  color: #fff;
+}
+
+
+/* WRONG should override selected */
+.answers button.option-btn.wrong-bg {
+  background-color: #dc3545 !important;
+  border-color: #dc3545 !important;
+  color: #fff;
+}
+
+/* Icon color */
+.answers button.option-btn.correct-bg i,
+.answers button.option-btn.wrong-bg i {
+  color: #fff;
+}
+
+
+.submit-btn {
+  padding: 12px;
+  width: 50%;
+  border: none;
+  border-radius: 25px;
+  background-color: #ffc107;
+  color: #000;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.submit-btn:hover {
+  background-color: #ffb300;
+}
+
+.feedback {
+  margin-top: 18px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  font-size: 18px;
+}
+
+.github-link {
+  display: block;
+  margin-top: 18px;
+  text-decoration: none;
+  color: #5e35b1;
+  font-size: 15px;
+}
+
+.github-link:hover {
+  text-decoration: underline;
+}.quiz-container {
+  position: relative;
+}
+
+/* keep your existing blur */
+.quiz-box.blur {
+  filter: blur(3px);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* spinner stays centered */
+.spinner-wrapper {
+  position: absolute;
+  top: 70%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+}
+
+
+
+/* Responsive */
+@media (max-width: 600px) {
+  .quiz-container {
+    padding: 25px 20px;
+  }
+
+  .quiz-container h1 {
+    font-size: 22px;
+  }
+
+  .question {
+    font-size: 16px;
+  }
+
+  .answers button {
+    padding: 10px;
+    font-size: 15px;
+  }
+
+  .submit-btn {
+    padding: 10px;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 400px) {
+  .quiz-container {
+    padding: 20px 15px;
+    border-radius: 12px;
+  }
+
+  .quiz-container h1 {
+    font-size: 20px;
+  }
+
+  .question {
+    font-size: 15px;
+  }
+
+  .answers button,
+  .submit-btn {
+    padding: 8px;
+    font-size: 14px;
+  }
+}

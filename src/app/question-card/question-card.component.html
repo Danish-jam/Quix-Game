@@ -1,0 +1,51 @@
+<div class="quiz-container mx-auto mt-3 mt-sm-3">
+
+  <img
+    src="https://freepngimg.com/save/103851-thinking-emoji-free-download-png-hq/512x512"
+    alt="Quiz Icon">
+
+  <h1>Quix Game App</h1>
+
+  <!-- QUIZ BOX (BLURRED WHEN SPINNER TRUE) -->
+  <div class="quiz-box mx-auto mt-3 mt-sm-5" [class.blur]="spinner">
+
+    <h5 class="text-secondary text-start fw-normal mb-3">Question</h5>
+    <p class="question" *ngIf="!spinner">{{ question }}</p>
+
+    <h5 class="text-secondary text-start fw-normal">Pick Your Answer</h5>
+
+    <!-- ANSWERS -->
+    <div class="answers my-3" *ngIf="!spinner">
+      <button
+        *ngFor="let option of optionList"
+        (click)="selectAnswer(option)"
+        [class.selected]="selectedOption === option"
+        class="option-btn"
+        [class.correct-bg]="isCorrect && selectedOption === option"
+        [class.correct-option]="correctBgColor && correctAnswer === option"
+        [class.wrong-bg]="isWrong && selectedOption === option">
+
+        <i class="bi bi-check-lg" *ngIf="selectedOption === option"></i>
+        <span>{{ option }}</span>
+      </button>
+    </div>
+
+    <button class="submit-btn" (click)="submit()" *ngIf="!spinner">
+      Submit Answer
+    </button>
+
+    <div class="feedback">
+      <span>👍 {{correctTimes}}</span>
+      <span>👎 {{wrongTimes}}</span>
+    </div>
+
+  </div>
+
+  <!-- ✅ SPINNER (OUTSIDE BLUR, SAME LOCATION) -->
+  <div class="spinner-wrapper" *ngIf="spinner">
+    <div class="spinner-border" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+  </div>
+
+</div>
